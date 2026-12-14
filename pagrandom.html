@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN // EXPEDIENTE: ELENA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #101b1d;
+            --bg-panel-dark: #162426;
+            --card-cream: #eae3d2;
+            --card-cream-light: #f5f0e6;
+            --ink-dark: #222627;
+            --ink-muted: #4b4943;
+            --accent-amber: #d48817;
+            --accent-amber-glow: rgba(224, 145, 38, 0.65);
+            --border-line: #3a4a4d;
+            --card-border: #252a2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--ink-dark);
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        /* Marco exterior estilo terminal SDN */
+        .sdn-terminal {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            border: 1px solid var(--border-line);
+            background-color: rgba(16, 27, 29, 0.92);
+            padding: 12px 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Barra superior */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #6c8286;
+        }
+
+        .sdn-logo {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: -2px 0 #d94e4e, 2px 0 #38bdf8;
+            margin-right: 14px;
+        }
+
+        .top-telemetry {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Grid principal (Ficha izquierda + Radar derecha) */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.85fr 1fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .cream-card {
+            background-color: var(--card-cream);
+            border: 2px solid var(--card-border);
+            box-shadow: inset 0 0 0 3px var(--card-cream), inset 0 0 0 4px rgba(37, 42, 43, 0.25);
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Contenido de la tarjeta principal */
+        .dossier-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+            height: 100%;
+        }
+
+        /* Columna izquierda de la ficha: Hero + Nombre + Badges */
+        .hero-identity {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hero-portrait-frame {
+            width: 100%;
+            aspect-ratio: 4 / 4.2;
+            background-color: #d6cebc;
+            border: 2px solid var(--card-border);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+            .hero-portrait-frame img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+        .hero-name {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 2.7rem;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-dark);
+            margin-bottom: 4px;
+        }
+
+        .hero-alias {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #353839;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .hero-alias::after {
+                content: "";
+                display: inline-block;
+                width: 2px;
+                height: 16px;
+                background-color: #6b685f;
+            }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            background-color: var(--card-cream-light);
+            border: 1.5px solid var(--card-border);
+            padding: 5px 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .controller-hint {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink-dark);
+            padding-top: 6px;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--ink-dark);
+            background-color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        /* Columna derecha de la ficha: Mugshot + Datos + Biografía */
+        .dossier-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Foto tipo ficha policial con líneas de altura detrás */
+        .mugshot-box {
+            width: 100%;
+            height: 145px;
+            border: 2px solid var(--card-border);
+            background-color: #c9c4b7;
+            background-image: repeating-linear-gradient( to bottom, transparent, transparent 17px, rgba(34, 38, 39, 0.35) 18px );
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+            .mugshot-box img {
+                height: 94%;
+                width: auto;
+                max-width: 75%;
+                object-fit: cover;
+                border-left: 1px solid rgba(0, 0, 0, 0.2);
+                border-right: 1px solid rgba(0, 0, 0, 0.2);
+            }
+
+        .stat-line {
+            font-size: 0.92rem;
+            line-height: 1.42;
+            color: var(--ink-muted);
+        }
+
+            .stat-line strong {
+                font-family: 'Chakra Petch', sans-serif;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: var(--ink-dark);
+                letter-spacing: 0.3px;
+            }
+
+        .bio-section {
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(34, 38, 39, 0.2);
+            font-size: 0.89rem;
+            line-height: 1.48;
+            color: var(--ink-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+            .bio-section strong.label {
+                font-family: 'Chakra Petch', sans-serif;
+                text-transform: uppercase;
+                color: var(--ink-dark);
+            }
+
+        /* Panel derecho: Gráfico Radar y botones */
+        .stats-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .radar-wrapper {
+            width: 100%;
+            max-width: 310px;
+            margin: auto 0;
+            padding: 10px 0;
+        }
+
+            .radar-wrapper svg {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        .panel-actions {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .action-btn {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 10px 8px;
+            border: 2px solid var(--card-border);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: transform 0.1s ease;
+        }
+
+            .action-btn:active {
+                transform: scale(0.98);
+            }
+
+            .action-btn.active {
+                background-color: var(--accent-amber);
+                color: #ffffff;
+            }
+
+            .action-btn.secondary {
+                background-color: var(--card-cream-light);
+                color: var(--ink-dark);
+            }
+
+        .check-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+            color: var(--accent-amber);
+            border: 1.5px solid var(--card-border);
+            font-size: 0.75rem;
+        }
+
+        /* Barra inferior decorativa */
+        .bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: #5b7074;
+        }
+
+        /* Adaptación a móvil al escanear el QR */
+        @media (max-width: 860px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dossier-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-name {
+                font-size: 2.3rem;
+            }
+
+            .mugshot-box {
+                display: none; /* En móvil evitamos duplicar la foto para que lea cómodo */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sdn-terminal">
+        <!-- BARRA SUPERIOR SDN -->
+        <header class="top-bar">
+            <div class="top-telemetry">
+                <span class="sdn-logo">SDN</span>
+                <span>PROGRAMA PHOENIX // EXPEDIENTE #069</span>
+                <span>|</span>
+                <span>LÍDER: BLONDE BLAZER</span>
+            </div>
+            <div>ESTADO: ACTIVA</div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-grid">
+
+            <!-- TARJETA PRINCIPAL DE EXPEDIENTE -->
+            <section class="cream-card">
+                <div class="dossier-layout">
+
+                    <!-- COLUMNA IZQUIERDA: RETRATO Y NOMBRE -->
+                    <div class="hero-identity">
+                        <div>
+                            <div class="hero-portrait-frame">
+                                <img src="foto.jpeg" alt="Elena">
+                            </div>
+                            <h1 class="hero-name">ELENA</h1>
+                            <div class="hero-alias">Elenano / Elenazi</div>
+
+                            <div class="badges-row">
+                                <span class="badge">✨ CHOCETES CÓSMICOS</span>
+                                <span class="badge">⚔️ POLLAS POLLEZ (47 CM)</span>
+                            </div>
+                        </div>
+
+                        <div class="controller-hint">
+                            <span class="btn-icon">L3</span> EXPEDIENTE DESCLASIFICADO
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: FICHA POLICIAL Y BIOGRAFÍA -->
+                    <div class="dossier-details">
+                        <div class="mugshot-box">
+                            <img src="foto.jpeg" alt="Ficha Elena">
+                        </div>
+
+                        <div class="stat-line">
+                            <strong>ORIGEN:</strong> La Villa de Don Fadrique, España
+                        </div>
+                        <div class="stat-line">
+                            <strong>RESIDENCIA:</strong> Perú (base en Madrid entre semana)
+                        </div>
+                        <div class="stat-line">
+                            <strong>HABILIDADES:</strong> Invocar a sus chochetes cósmicos (Pula, Cludia, Gabrela y Lura), combate con espada "Pollas Pollez"
+                        </div>
+                        <div class="stat-line">
+                            <strong>DEBILIDAD:</strong> Ir a clase
+                        </div>
+
+                        <div class="bio-section">
+                            <p>
+                                <strong class="label">BIOGRAFÍA:</strong> <strong>Elena</strong> es una heroína cuya habilidad principal es invocar chochetes cósmicos para defenderse e infiltrarse en las zonas que desee. Cada chochete cósmico tiene un nombre concreto, los cuales son Pula, Cludia, Gabrela y Lura. Normalmente los utiliza de señuelo para poder pillar desprevenido al adversario y, posteriormente, retenerlo con su espada "Pollas Pollez", la cual mide 47 centímetros.
+                            </p>
+                            <p>
+                                <strong class="label">RECLUTAMIENTO Y CURIOSIDADES:</strong> Elena fue encontrada en la calle atacando a nuestro enemigo Maldicion069 por traicionarla, por lo que nuestra líder Blonde Blazer la reclutó para el programa Phoenix. Vive en Perú, pero viene a Madrid para hacer sus labores entre semana. Es amante de los gatos y del "doomscrolling 678". Tiene un póster de Charlie Kirk y de Jeffrey Epstein en su habitación, y tiene lefilla de Netanyahu criogenizada en su casa.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- TARJETA DERECHA: GRÁFICO DE ESTADÍSTICAS -->
+            <aside class="cream-card stats-panel">
+                <div class="radar-wrapper">
+                    <!-- Pentágono estilo Dispatch -->
+                    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Pentágono exterior oscuro -->
+                        <polygon points="150,25 269,111 223,251 77,251 31,111" fill="#2b2d2f" stroke="#1c1e1f" stroke-width="3" />
+                        <!-- Telaraña interior -->
+                        <polygon points="150,55 240,120 206,226 94,226 60,120" fill="none" stroke="#45484b" stroke-width="1" />
+                        <polygon points="150,85 212,130 188,201 112,201 88,130" fill="none" stroke="#45484b" stroke-width="1" />
+                        <polygon points="150,115 183,139 170,177 130,177 117,139" fill="none" stroke="#45484b" stroke-width="1" />
+                        <!-- Ejes -->
+                        <line x1="150" y1="150" x2="150" y2="25" stroke="#45484b" stroke-width="1" />
+                        <line x1="150" y1="150" x2="269" y2="111" stroke="#45484b" stroke-width="1" />
+                        <line x1="150" y1="150" x2="223" y2="251" stroke="#45484b" stroke-width="1" />
+                        <line x1="150" y1="150" x2="77" y2="251" stroke="#45484b" stroke-width="1" />
+                        <line x1="150" y1="150" x2="31" y2="111" stroke="#45484b" stroke-width="1" />
+
+                        <!-- Polígono naranja de estadísticas de Elena -->
+                        <polygon id="stat-polygon"
+                                 points="150,42 245,118 212,235 110,205 55,118"
+                                 fill="rgba(224, 145, 38, 0.65)"
+                                 stroke="#f5a623"
+                                 stroke-width="2.5" />
+
+                        <!-- Puntos en los vértices -->
+                        <circle cx="150" cy="42" r="4" fill="#ffd166" />
+                        <circle cx="245" cy="118" r="4" fill="#ffd166" />
+                        <circle cx="212" cy="235" r="4" fill="#ffd166" />
+                        <circle cx="110" cy="205" r="4" fill="#ffd166" />
+                        <circle cx="55" cy="118" r="4" fill="#ffd166" />
+
+                        <!-- Iconos circulares de los 5 atributos -->
+                        <g transform="translate(150, 25)">
+                            <circle r="15" fill="#ffffff" stroke="#222627" stroke-width="2" />
+                            <text y="5" text-anchor="middle" font-size="14">💥</text>
+                        </g>
+                        <g transform="translate(269, 111)">
+                            <circle r="15" fill="#ffffff" stroke="#222627" stroke-width="2" />
+                            <text y="5" text-anchor="middle" font-size="14">🛡️</text>
+                        </g>
+                        <g transform="translate(223, 251)">
+                            <circle r="15" fill="#ffffff" stroke="#222627" stroke-width="2" />
+                            <text y="5" text-anchor="middle" font-size="14">⚡</text>
+                        </g>
+                        <g transform="translate(77, 251)">
+                            <circle r="15" fill="#ffffff" stroke="#222627" stroke-width="2" />
+                            <text y="5" text-anchor="middle" font-size="14">🐱</text>
+                        </g>
+                        <g transform="translate(31, 111)">
+                            <circle r="15" fill="#ffffff" stroke="#222627" stroke-width="2" />
+                            <text y="5" text-anchor="middle" font-size="14">📱</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="panel-actions">
+                    <button class="action-btn active" onclick="toggleMode('normal', this)">
+                        <span class="check-box">✓</span>
+                        <span>PHOENIX</span>
+                    </button>
+                    <button class="action-btn secondary" onclick="toggleMode('cosmic', this)">
+                        <span class="btn-icon" style="width:18px;height:18px;font-size:0.6rem;">R3</span>
+                        <span>CHOCHETES</span>
+                    </button>
+                </div>
+            </aside>
+
+        </main>
+
+        <!-- BARRA INFERIOR -->
+        <footer class="bottom-bar">
+            <span>Facturación de héroe completada | 8/8</span>
+            <span>enemigo registrado: Maldicion069 | conexión: SDN-NET</span>
+        </footer>
+    </div>
+
+    <script>
+        // Cambia el gráfico pentagonal al pulsar los botones inferiores
+        function toggleMode(mode, btn) {
+        const polygon = document.getElementById('stat-polygon');
+        const buttons = document.querySelectorAll('.action-btn');
+        buttons.forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('secondary');
+        });
+        btn.classList.remove('secondary');
+        btn.classList.add('active');
+
+        if (mode === 'cosmic') {
+        // Modo Chochetes Cósmicos al máximo
+        polygon.setAttribute('points', '150,28 265,112 220,248 80,248 35,112');
+        } else {
+        // Estadísticas base
+        polygon.setAttribute('points', '150,42 245,118 212,235 110,205 55,118');
+        }
+        }
+    </script>
+</body>
+</html>
